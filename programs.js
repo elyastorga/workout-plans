@@ -1,7 +1,57 @@
 // Programas de entrenamiento. Para agregar uno nuevo, copia el bloque de "shred"
 // y cambia los datos. Formato de ejercicio: [nombre, series, reps, tipo]
 // tipo: "kg" (por defecto) o "time" (segundos, p. ej. plancha).
+// Opcional en el programa: rest (segundos fijos de descanso) y note (texto que sale arriba de cada día).
 const PROGRAMS = {
+  recomp: {
+    name: "Recomposición",
+    focus: "Plan mensual · recomposición corporal",
+    weeks: 4,
+    rest: 120,
+    note: "Tempo 3-1-1: 3 s bajando · 1 s en máximo estiramiento · 1 s apretando. Descanso 2–2:30 min. Si bajan las reps, sube el peso; si no logras el rango completo, baja el peso. Técnica antes que peso.",
+    phases: [
+      {
+        label: "Semanas 1–4", from: 1, to: 4,
+        days: [
+          { title: "Espalda · hombro post. · bíceps", subtitle: "Lunes", cardio: "45 min intervalos: 2.5 min trotando / 2.5 min caminando", ex: [
+            ["Biserie A1 · Jalón al pecho agarre supino cerrado", 3, "15"],
+            ["Biserie A2 · Remo sentada con triángulo", 3, "15"],
+            ["Remo con barra agarre supino", 3, "10-12"],
+            ["Biserie B1 · Jalón al pecho agarre prono cerrado", 3, "15"],
+            ["Biserie B2 · Posteriores en máquina pec fly", 3, "15"],
+            ["Curl de bíceps con barrita en polea baja", 3, "12-15"],
+            ["Curl martillo (ambos brazos)", 3, "12-15"],
+          ]},
+          { title: "Cuádriceps · glúteos · pantorrillas", subtitle: "Martes", cardio: "45 min intervalos: 2.5 min trotando / 2.5 min caminando", ex: [
+            ["Biserie A1 · Extensión de cuádriceps sentada", 4, "20, luego 10-12"],
+            ["Biserie A2 · Máquina de aductores", 4, "20, luego 10-12"],
+            ["Desplantes fijos con mancuerna (por pierna)", 3, "12"],
+            ["Sentadilla en máquina hack", 4, "12, luego 8-10"],
+            ["Desplante búlgaro con mancuerna", 3, "15"],
+            ["Puente de glúteo en Smith", 4, "15, luego 8-10"],
+            ["Elevación de gemelos con mancuerna", 4, "25"],
+          ]},
+          { title: "Pecho · hombro frontal · tríceps", subtitle: "Jueves", cardio: "45 min intervalos: 2.5 min trotando / 2.5 min caminando", ex: [
+            ["Press en máquina para pecho superior", 3, "12"],
+            ["Laterales con mancuerna", 4, "12-15"],
+            ["Press sentada en máquina", 3, "10-12"],
+            ["Frontales con mancuerna", 4, "12"],
+            ["Press francés con mancuernas en banca recta", 3, "12"],
+            ["Extensión de tríceps con soga", 3, "15"],
+          ]},
+          { title: "Femorales · glúteos", subtitle: "Viernes", cardio: "45 min intervalos: 2.5 min trotando / 2.5 min caminando", ex: [
+            ["Extensión femoral sentada", 4, "15, luego 10-12"],
+            ["Puente de glúteo (máquina o libre)", 3, "10-12"],
+            ["Peso muerto con mancuernas", 4, "15, luego 10"],
+            ["Máquina de abductores", 3, "20, luego 15"],
+            ["Patada cruzada de glúteo en polea", 3, "15"],
+            ["Extensión femoral acostada", 4, "15, luego 10-12"],
+          ]},
+        ],
+      },
+    ],
+  },
+
   shred: {
     name: "Shred",
     focus: "Pérdida de grasa",

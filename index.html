@@ -197,7 +197,8 @@ function render() {
   const last = lastSession(curDay, t);
 
   let h = day.name ? `<div class="wname serif">${day.name}</div>` : "";
-  h += (ph.steps || day.cardio) ? `<div class="card habits">
+  h += (ph.steps || day.cardio || p.note) ? `<div class="card habits">
+    ${p.note ? `<div class="muted" style="padding:4px 0 6px">${p.note}</div>` : ""}
     ${ph.steps ? `<div class="row"><button class="check ${sess.steps?"on":""}" data-habit="steps">${sess.steps?"✓":""}</button><div>${ph.steps} pasos</div></div>` : ""}
     ${day.cardio ? `<div class="row"><button class="check ${sess.cardio?"on":""}" data-habit="cardio">${sess.cardio?"✓":""}</button><div>Cardio: ${day.cardio}</div></div>` : ""}
   </div>` : "";
@@ -207,7 +208,7 @@ function render() {
     const isTime = type === "time" || type === "min"; const isMin = type === "min";
     const cur = sess.sets[ei] || [];
     const prev = last?.s.sets?.[ei] || [];
-    const rest = suggestedRest(reps);
+    const rest = p.rest || suggestedRest(reps);
     const allDone = cur.length >= sets && cur.slice(0, sets).every(x => x?.done);
     let lastTxt = "";
     if (prev.some(x => x && (x.kg || x.reps))) {
@@ -317,7 +318,7 @@ function openMenu() {
     <button class="btn" id="mImport">📥 Restaurar respaldo</button>
     <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
     <button class="btn" id="mClose">Cerrar</button>
-    <p class="muted">Versión 7 · Programas: ${Object.values(PROGRAMS).map(p=>p.name).join(", ")}</p>
+    <p class="muted">Versión 8 · Programas: ${Object.values(PROGRAMS).map(p=>p.name).join(", ")}</p>
     <p class="muted">Tus datos se guardan solo en este iPhone. Haz un respaldo de vez en cuando y guárdalo en Archivos o iCloud.</p>`;
   $("#sheet").classList.add("on");
   $("#progSel").onchange = ev => { S.program = ev.target.value; save(); curDay = null; render(); closeMenu(); };
