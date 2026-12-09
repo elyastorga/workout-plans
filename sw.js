@@ -1,6 +1,6 @@
 // Guarda la app en el iPhone para que funcione sin internet.
 // Si cambias algún archivo, sube el número de versión.
-const CACHE = "migym-v8";
+const CACHE = "migym-v9";
 const FILES = ["./", "index.html", "programs.js", "manifest.json", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "InstrumentSerif-Regular.ttf"];
 // Si la red no contesta en este tiempo, abre la copia guardada (señal débil en el gym).
 const TIMEOUT_MS = 2500;

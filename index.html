@@ -318,7 +318,7 @@ function openMenu() {
     <button class="btn" id="mImport">📥 Restaurar respaldo</button>
     <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
     <button class="btn" id="mClose">Cerrar</button>
-    <p class="muted">Versión 8 · Programas: ${Object.values(PROGRAMS).map(p=>p.name).join(", ")}</p>
+    <p class="muted">Versión 9 · Programas: ${Object.values(PROGRAMS).map(p=>p.name).join(", ")}</p>
     <p class="muted">Tus datos se guardan solo en este iPhone. Haz un respaldo de vez en cuando y guárdalo en Archivos o iCloud.</p>`;
   $("#sheet").classList.add("on");
   $("#progSel").onchange = ev => { S.program = ev.target.value; save(); curDay = null; render(); closeMenu(); };
